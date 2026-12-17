@@ -164,6 +164,10 @@ html.dd-has-touch .dd-sndhint{display:block}
 #dd-root:has(#dd-pa.on) #dd-toast{top:calc(var(--dd-hudh,56px) + 64px)}
 .dd-vols .dd-btn{min-width:58px}
 #dd-toast.dd-low{top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px))} /* Version 24: clear of the stockroom shutter */
+/* Version 27.5: the inspector and shutter notices sit on the HUD bar, never over the floor or the touch controls */
+#dd-root #dd-toast.dd-hudnote{top:0!important;bottom:auto;min-height:var(--dd-hudh,48px);display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;width:max-content;max-width:calc(100% - 12px);padding:3px 10px;font-size:12px;line-height:1.15;z-index:31}
+#dd-root[data-skin="1985"] #dd-toast.dd-hudnote{font-size:8px;line-height:1.5}
+@media(min-aspect-ratio:1/1){#dd-root #dd-toast.dd-hudnote{left:6px;transform:none;max-width:calc(100% - 230px);opacity:0}#dd-root #dd-toast.dd-hudnote.on{opacity:1}}
 .dd-padline{margin:2px 0 0;max-width:340px;font-size:12.5px;line-height:1.35;color:var(--dd-muted)}
 .dd-padline.dd-padok{color:var(--dd-accent)}.dd-padline.dd-padbad{color:var(--dd-danger)}
 .dd-padhud{display:inline-flex;align-items:center;color:var(--dd-accent)}.dd-padhud[hidden]{display:none}.dd-padhud svg{width:22px;height:16px;fill:currentColor}
@@ -597,6 +601,10 @@ html.dd-has-touch .dd-sndhint{display:block}
 #dd-root[data-skin="modern"] .dd-menu .dd-buy{background:linear-gradient(#F0644F,#E2412E 55%,#B8301F);color:#F4EBD8;border-color:#16130F;box-shadow:3px 3px 0 #000,inset 0 1px 0 rgba(255,255,255,.3)}
 #dd-root[data-skin="1985"] .dd-menu .dd-buy{background:var(--dd-danger);color:#F4EBD8;border-color:#000;box-shadow:4px 4px 0 #000,inset 2px 2px 0 rgba(255,255,255,.3),inset -2px -2px 0 rgba(0,0,0,.35);border-width:3px}
 #dd-root[data-skin="1985"] .dd-store svg{image-rendering:pixelated;shape-rendering:crispEdges}
+/* Version 27.5 small fixes */
+@media(max-width:960px){#dd-root[data-skin="1985"] .dd-level .dd-name{font-size:9px;white-space:normal;line-height:1.35}}
+@media(pointer:coarse){#dd-hud .dd-btn.dd-small{min-height:44px;min-width:44px}.dd-optpanel .dd-btn{min-height:44px}}
+@media(max-aspect-ratio:1/1){#dd-root .dd-optpanel{max-height:calc(100dvh - var(--dd-hudh,48px) - 18px);overflow:auto}#dd-root .dd-optpanel #dd-optclose{bottom:0;position:sticky;flex-shrink:0;background:var(--dd-panel);box-shadow:0 -8px 0 var(--dd-panel)}}
 /* Dan's Depot web demo layer (web/demo/demo.css): the email card and the studio mark, dressed for both looks. */
 :root{--cs-mark:url(data:image/png;base64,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)}
 .cs-mark{display:inline-block;width:1.59em;height:1em;flex:none;background:currentColor;-webkit-mask-image:var(--cs-mark);mask-image:var(--cs-mark);
@@ -990,7 +998,7 @@ DD.fuseStage=function(b){var ft=b&&b.fuseT;if(ft==null)return 0;var fr=typeof b.
  return ft<C.FUSE_LOW?3:(ft<15||fr<=0.25)?2:(ft<30||fr<=0.5)?1:0;};
 
 G.start=function(i){
- this.rs=this.seed|0;this.acc=0;this.jbuf=0;this.coy=0;
+ this.rs=this.seed|0;this.acc=0;this.pendingJump=false;this.prevJump=false;this.jbuf=0;this.coy=0;
  this.D=DD.DIFF[this.pendDiff];
  this.state.score=0;this.state.lives=this.D.lives;
  this.loadLevel(i||0);
@@ -1151,6 +1159,7 @@ G.syncEnemies=function(){
 G.placePlayer=function(){
  var p=this.p,P=this.P,st=this.lv.start;
  p.x=st.x;p.y=st.y;p.vx=0;p.vy=0;p.facing=1;p.anim=0;p.stT=0;p.st='stand';p.turbo=false;p.duck=false;this.P.noDuck=false;
+ this.P.grabT=0;this.P.edgeT=0;this.P.sideAgo=1;this.jbuf=0;this.coy=0;this.pendingJump=false; // 27.5: no movement state survives a respawn
  P.sup=null;P.lad=null;P.rope=null;P.lock=null;P.stepAcc=0;P.climbAcc=0;P.splat=false;P.deadT=0;P.chain=null;
  var r=this.findGround(p.x,p.y,null,C.STEP_UP,C.STEP_UP);
  if(r){p.y=r.s;P.sup=r.sup;}else{p.st='fall';P.fallTop=p.y;P.arc=false;}
@@ -1227,14 +1236,24 @@ G.step=function(inp){
  if(s.shutter)this.shutTick(dt);
  this.camTick(dt);
  this.bombs();
- if(m==='playing'&&s.mode==='playing'){this.fuses(dt);this.pickupTick();}
+ if(m==='playing'&&s.mode==='playing'){this.fuses(dt);if(s.mode==='playing')this.pickupTick();}
 };
 
+// Version 27.5: every elapsed tick is simulated (no cap), with the fraction carried to the next call, so the game runs at
+// the same pace on a 144 Hz and a 5 Hz display. The shell pauses play on a stall over 500 ms (frame()), so a longer interval
+// here is ignored rather than fast-forwarded. A tap shorter than one step still queues its jump (pendingJump).
 G.update=function(realDt,inp){
  var s=this.state;
  if(s.mode==='over'||s.mode==='won')return;
- this.acc=Math.min(this.acc+realDt*this.timeScale(),0.25);
- while(this.acc>=C.FIXED_DT){this.acc-=C.FIXED_DT;this.step(inp);if(s.mode==='over'||s.mode==='won')break;}
+ if(!Number.isFinite(realDt)||realDt<0||realDt>.500001)return;
+ if(inp&&inp.jump&&!this.prevJump&&s.mode==='playing')this.pendingJump=true;
+ this.acc+=realDt*this.timeScale();
+ while(this.acc+1e-9>=C.FIXED_DT){
+  this.acc=Math.max(0,this.acc-C.FIXED_DT);
+  var input=this.pendingJump?Object.assign({},inp,{jump:true}):inp;
+  this.pendingJump=false;this.step(input);
+  if(s.mode==='over'||s.mode==='won')break;
+ }
 };
 
 G.world=function(dt){
@@ -1623,6 +1642,7 @@ G.dyingTick=function(dt){
  if(s.lives>0){
   s.mode='playing';s.modeT=0;
   this.placePlayer();this.resetEnemies();
+  if(!s.bombsLeft){this.enterClear();return;} // 27.5: the last bomb went off in the same blast that cost the life
   // Version 27 (gameplay review): on a wide or tall floor the view cuts straight back to him at the start instead of
   // easing over about a second (he is in control at once, so he must be in view at once)
   if(this.LW>C.W){s.cam.x=clamp(p.x-C.W/2,0,this.LW-C.W);this.camV=0;}
@@ -1639,8 +1659,7 @@ G.collide=function(){
 
 G.bombs=function(){
  var s=this.state,p=this.p,B=s.bombs,i,b;
- if(s.mode!=='playing'&&s.mode!=='dying')return;
- if(this.P.chain)return;
+ if(s.mode!=='playing'||this.P.chain)return; // 27.5: nothing is collected while he is dying
  var l=p.x-C.PW/2,r=p.x+C.PW/2,t=p.y-C.PH,bt=p.y;
  for(i=0;i<B.length;i++){
   b=B[i];
@@ -1713,7 +1732,7 @@ G.explode=function(i,final,viaChain){
  if(!viaChain){for(var al=0;al<this.D.alarm;al++)this.alarm();this.crates.push({t:C.CRATE_DELAY});}
  this.fireTriggers(i,true);
  if(s.shutter)this.shutKey(i,'blast');
- if(s.bombsLeft===0)this.enterClear();
+ if(s.bombsLeft===0&&s.mode==='playing')this.enterClear(); // 27.5: a blast that also kills him can't clear the floor
 };
 
 // ---------- the self-destruct: when the last life is lost the whole floor comes down in one choreographed
@@ -2081,7 +2100,7 @@ G.smother=function(i){
  if(s.level.ordered)this.pickNext();
  this.fireTriggers(i,true);
  if(s.shutter)this.shutKey(i,'smother');
- if(s.bombsLeft===0)this.enterClear();
+ if(s.bombsLeft===0&&s.mode==='playing')this.enterClear();
  return true;
 };
 G.rateFloor=function(){
@@ -7656,6 +7675,20 @@ function isField(t){
 }
 function keyHeld(a){return KEYMAP[a].some(function(c){return !!held[c];});}
 
+// Version 27.5: timestamp keyboard and pointer transitions so a slow frame does not apply its last sample to the whole
+// interval (a tap shorter than a frame, a 100 ms press inside a 200 ms frame, a stick release). Physical gamepads stay
+// polled once per frame. integrate() in the shell replays these as sub-intervals; the jump buffer and edge grace are untouched.
+var changes=[],lastSample=null;
+function digital(){
+ var t=dirObj(),o={jump:keyHeld('jump')||!!Object.keys(T.jumps).length,turbo:keyHeld('turbo')||!!Object.keys(T.turbo).length};
+ ['left','right','up','down'].forEach(function(a){o[a]=t[a]||keyHeld(a);});return o;
+}
+function changed(e){
+ var stamp=Number(e&&e.timeStamp),now=performance.now();
+ if(!(stamp>0)||Math.abs(stamp-now)>60000)stamp=now;
+ changes.push({at:stamp/1000,keys:digital()});if(changes.length>128)changes.shift();
+}
+
 function onKeyDown(e){
   var m=/^(?:Digit|Numpad)([1-8])$/.exec(e.code||'');
   if(m&&!isField(e.target)&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){speedQ=+m[1];anyQ=true;return;}
@@ -7665,12 +7698,12 @@ function onKeyDown(e){
   if(a){
     e.preventDefault();
     if(a==='pause'){if(!e.repeat)pauseQ=true;}
-    else held[e.code]=true;
+    else{held[e.code]=true;if(!e.repeat)changed(e);}
   }
   if(!e.repeat)anyQ=true;
 }
-function onKeyUp(e){delete held[e.code];}
-function onBlur(){held={};clearTouch();}
+function onKeyUp(e){if(held[e.code]){delete held[e.code];changed(e);}}
+function onBlur(){held={};clearTouch();changes=[];lastSample=null;jumpLatch=false;pauseQ=anyQ=false;}
 
 function angDist(a,b){var d=Math.abs(a-b)%360;return d>180?360-d:d;}
 function pickDir(ang,cur){
@@ -7739,6 +7772,7 @@ function bindEl(el,h){
   el.addEventListener('pointerup',h.up);
   el.addEventListener('pointercancel',h.up);
   el.addEventListener('lostpointercapture',h.up);
+  ['pointerdown','pointerup','pointercancel','lostpointercapture','pointermove'].forEach(function(k){if(k!=='pointermove'||h.move)el.addEventListener(k,changed);});
 }
 function stop(e){e.preventDefault();}
 
@@ -7895,6 +7929,8 @@ function read(){
     speedKey:speedQ,
     menuUp:mu,menuDown:md,menuSelect:ms
   };
+  out.transitions=changes;out.before=lastSample;out.pad=g;
+  changes=[];lastSample=digital();
   pauseQ=false;anyQ=false;speedQ=0;jumpLatch=false;
   return out;
 }
@@ -7924,7 +7960,7 @@ function init(rootEl){
   apply();
 }
 
-DD.Input={init:init,read:read,setTouchVisible:setTouchVisible,setTouchMode:setTouchMode,setSwapped:setSwapped,setTouchSize:setTouchSize,setTurboVisible:setTurboVisible,gamepadState:gamepadState,padRecent:padRecent,onGamepadEvent:onGamepadEvent,padInfo:padInfo,readPad:readPad,_pickDir:pickDir,
+DD.Input={release:onBlur,init:init,read:read,setTouchVisible:setTouchVisible,setTouchMode:setTouchMode,setSwapped:setSwapped,setTouchSize:setTouchSize,setTurboVisible:setTurboVisible,gamepadState:gamepadState,padRecent:padRecent,onGamepadEvent:onGamepadEvent,padInfo:padInfo,readPad:readPad,_pickDir:pickDir,
  get touchVisible(){return wantVisible();}};
 })(globalThis.DD=globalThis.DD||{});
 
@@ -8120,7 +8156,7 @@ function drawItem(c,q,t,retro,rm){
   }else{ // petty cash: a green bill with a $
    px(c,K[0],cx-4,b-5,9,6);px(c,K[5],cx-3,b-4,7,4);px(c,K[13],cx-3,b-4,7,1);
    px(c,K[0],cx,b-4,1,4);px(c,K[0],cx-1,b-3,1,1);px(c,K[0],cx+1,b-2,1,1);
-   px(c,K[0],cx-2,b-10,4,5);px(c,K[7],cx-1,b-9,2,3);px(c,K[8],cx-1,b-6,2,1);if(f)px(c,K[1],cx-1,b-9,1,1);else px(c,K[9],cx,b-8,1,1); // a gold-ish coin sitting on the bill
+   px(c,K[0],cx-4,b-13,8,8);px(c,'#ffbd12',cx-3,b-12,6,6);px(c,'#af5100',cx-1,b-11,2,4);px(c,'#fff5b2',cx-3,b-12,4,1); // a gold-ish coin sitting on the bill (27.5: bigger and warmer so it reads)
   }
   if(f&&!rm){px(c,K[1],cx+4,b-8,1,1);px(c,K[7],cx-5,b-6,1,1);}
   return;
@@ -9091,7 +9127,7 @@ function setMuted(m){cfg.muted=!!m;applyMute();save();}
 function setMusic(m){cfg.music=!!m;applyMute();save();}
 function initAudio(){if(audioOn)return;audioOn=true;if(DD.Audio&&DD.Audio.init)safe(function(){DD.Audio.init();applyMute();applySkin();});}
 // recorded PA clips load after the first game starts (not on the title screen), one at a time, so first load stays light
-var voiceAsked=false;function voiceLazy(){if(voiceAsked||!audioOn)return;voiceAsked=true;var A=DD.Audio;if(A&&A.loadVoice){setTimeout(function(){safe(function(){A.loadVoice('pa');});},3000);setTimeout(function(){safe(function(){A.loadVoice('death');});},9000);}}
+var voiceAsked=false;function voiceLazy(){if(voiceAsked||!audioOn)return;voiceAsked=true;var A=DD.Audio;if(A&&A.loadVoice){setTimeout(function(){safe(function(){A.loadVoice('pa');});},3000);safe(function(){A.loadVoice('death');});}}
 function aplay(ev){if(!cfg.muted&&DD.Audio&&DD.Audio.play)safe(function(){DD.Audio.play(ev);});}
 function ui(){aplay({type:'ui'});}
 
@@ -9100,7 +9136,6 @@ function applySpeed(n,from){n=Math.max(1,Math.min(8,n|0));cfg.speed=n;
  if(game){if(typeof game.setSpeed==='function')safe(function(){game.setSpeed(n);});else{game.speed=n;if(game.state)game.state.speed=n;}}
  save();if(from==='key')flash('Speed '+n+(n===1?' (fastest)':n===8?' (slowest)':''));}
 function applyTouch(){
- document.querySelectorAll('[data-size-pick]').forEach(function(b){b.addEventListener('click',function(e){cfg.tsize=b.dataset.sizePick;applyTouch();save();if(e.detail)b.blur();});});
  document.querySelectorAll('[data-touch-pick]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.touchPick===cfg.touch));});
  var tb=$('dd-tbopt');tb.textContent=cfg.turbo?'On':'Off';tb.setAttribute('aria-pressed',String(cfg.turbo));
  if(game&&typeof game.setTurbo==='function')safe(function(){game.setTurbo(cfg.turbo);});
@@ -9108,7 +9143,7 @@ function applyTouch(){
  document.querySelectorAll('[data-size-pick]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.sizePick===cfg.tsize));});
  var w=$('dd-swapopt');w.textContent=cfg.swap?'On':'Off';w.setAttribute('aria-pressed',String(cfg.swap));
  var I=DD.Input;if(I){if(I.setTouchMode)safe(function(){I.setTouchMode(cfg.touch);});if(I.setSwapped)safe(function(){I.setSwapped(cfg.swap);});if(I.setTouchSize)safe(function(){I.setTouchSize(cfg.tsize);});}}
-function toast(t,ms){var f=$('dd-toast');f.classList.remove('dd-low');f.textContent=t;f.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){f.classList.remove('on');},ms||2600);}
+function toast(t,ms,hud){var f=$('dd-toast');f.classList.remove('dd-low');f.classList.toggle('dd-hudnote',!!hud);f.textContent=t;f.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){f.classList.remove('on');},ms||2600);}
 function shortPad(id){id=String(id||'controller');var m=id.replace(/\(.*$/,'').replace(/\b(Vendor|Product):?\s*[0-9a-f]+/ig,'').replace(/[0-9a-f]{4}-[0-9a-f]{4}-?/ig,'').replace(/\s+/g,' ').trim();
  if(!m||/^(xinput|standard gamepad|unknown gamepad)$/i.test(m)){m=(/\(([^)]*)\)/.exec(id)||[])[1];m=(m||'').replace(/\b(Vendor|Product):?\s*[0-9a-f]+/ig,'').replace(/standard gamepad/ig,'').trim()||'gamepad';}
  return m.slice(0,28);}
@@ -9263,7 +9298,7 @@ function toTitle(){entryFlush();gate=null;promo=null;upsell=null;var hl=att.hl;s
  // straight after a run that made the table, show the table with the new name on it
  if(hl>=0){attSet('title');attSet('scores');att.hl=hl;}else attSet('title');}
 function running(){return started&&!paused&&!optionsOpen&&!trans&&!gate&&!promo&&!upsell&&game&&game.state.mode!=='over'&&game.state.mode!=='won';}
-function setPaused(p){if(!started||!game||gate||promo)return;var m=game.state.mode;if(m==='over'||m==='won')return;if(paused!==p)aplay({type:p?'pause':'resume'});paused=p;}
+function setPaused(p){if(!started||!game||gate||promo)return;var m=game.state.mode;if(m==='over'||m==='won')return;if(paused!==p){aplay({type:p?'pause':'resume'});justResumed=!p;game.pendingJump=false;if(DD.Input&&DD.Input.release)DD.Input.release();}paused=p;}
 // Version 26: Options opened from play goes straight back to play on Done; opened from Paused it returns to Paused
 var optWasPaused=false;
 function openOptions(){setText('dd-padstate',padText());initAudio();ui();optWasPaused=!started||paused;if(started&&!paused)setPaused(true);optionsOpen=true;}
@@ -9357,15 +9392,15 @@ function reachLine(s,n){var nm=s.level&&s.level.name||'';
 // Each star is earned on its own (a clean run one time, under par another time both count): stored as a bitmask
 // 1 cleared, 2 clean (nothing went off, no life lost), 4 under par, keyed by difficulty then level name. DD.Stars is for menus (level select, unlock screens).
 var STARS_KEY='dd.web.stars.v1',starsMem=null,starsNew=0;
-function starsAll(){if(starsMem)return starsMem;try{starsMem=JSON.parse(localStorage.getItem(STARS_KEY)||'{}')||{};}catch(e){starsMem={};}if(typeof starsMem!=='object')starsMem={};return starsMem;}
+function starsAll(){if(starsMem)return starsMem;try{starsMem=JSON.parse(localStorage.getItem(STARS_KEY)||'{}')||{};}catch(e){starsMem={};}if(!starsMem||typeof starsMem!=='object'||Array.isArray(starsMem))starsMem={};return starsMem;}
 function lvKey(i){var L=(DD.levels||[])[i];return L&&L.name||String(i);} // by name, so reordering levels keeps them
-function starsGet(d,i){var a=starsAll()[d];return a&&+a[lvKey(i)]||0;}
+function starsGet(d,i){var a=starsAll()[d];return a&&typeof a==='object'?(Number(a[lvKey(i)])|0)&7:0;}
 function starsRecord(r){starsNew=0;var s=game&&game.state;if(!r||!s||kind!=='story'||s.levelIndex>=s.levelCount)return;
- var all=starsAll(),d=s.difficulty||runDiff,a=all[d]||(all[d]={}),k=lvKey(s.levelIndex),old=+a[k]||0;starsNew=r.mask&~old;a[k]=old|r.mask;
+ var all=starsAll(),d=s.difficulty||runDiff,a=all[d]&&typeof all[d]==='object'&&!Array.isArray(all[d])?all[d]:(all[d]={}),k=lvKey(s.levelIndex),old=starsGet(d,s.levelIndex);starsNew=r.mask&~old;a[k]=old|r.mask;
  try{localStorage.setItem(STARS_KEY,JSON.stringify(all));}catch(e){}}
 function starCount(m){return(m&1)+(m>>1&1)+(m>>2&1);}
 function starText(d,i){var m=starsGet(d,i);return'\u2605'.repeat(starCount(m))+'\u2606'.repeat(3-starCount(m));}
-DD.Stars={get:starsGet,count:function(d,i){return starCount(starsGet(d,i));},total:function(d){var a=starsAll()[d]||{},n=0;for(var k in a)n+=starCount(+a[k]);return n;}};
+DD.Stars={get:starsGet,count:function(d,i){return starCount(starsGet(d,i));},total:function(d){var a=starsAll()[d],n=0;if(!a||typeof a!=='object')return 0;for(var k in a)n+=starCount((Number(a[k])|0)&7);return n;}};
 var STAR_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="dd-sb" d="M12 1.6l3.2 6.6 7.2 1-5.2 5.1 1.3 7.2L12 18.1l-6.5 3.4 1.3-7.2L1.6 9.2l7.2-1z"/><path class="dd-ss" d="M12 6.4l1.7 3.5 3.8.5-2.8 2.7.7 3.8L12 15.1l-3.4 1.8.7-3.8-2.8-2.7 3.8-.5z"/></svg>';
 function starsCard(s){var el=$('dd-c-stars');if(!el)return;var r=s&&s.stars;if(!r){el.innerHTML='';return;}
  var story=kind==='story'&&s.levelIndex<s.levelCount,rows=[[1,'Cleared',r.clear],[2,'Clean',r.clean],[4,r.par?'Par '+Math.floor(r.par/60)+':'+('0'+r.par%60).slice(-2):'Par',r.fast]],h='';
@@ -9469,9 +9504,27 @@ function drawWorld(now,s){
  try{renderer.draw(ctx,s,view_);}finally{ctx.restore();}
  if((now-trans.t)>=0.9)trans=null;}
 
+// Version 27.5: replay the frame's key / pointer transitions as sub-intervals so input is not quantised to the last state
+var justResumed=false;
+function integrate(g,inp,now,elapsed){
+ var t=now-elapsed,prior=inp.before,steps=inp.transitions||[];
+ if(!prior||!steps.length||g.state.mode!=='playing'){g.update(elapsed,inp);return;}
+ function span(keys,n){
+  var pad=inp.pad||{},v={};
+  ['up','down','left','right','jump','turbo'].forEach(function(a){v[a]=!!(pad[a]||keys[a]);});
+  g.update(n,v);
+ }
+ for(var k=0;k<steps.length;k++){
+  var edge=Math.max(t,Math.min(steps[k].at,now));
+  span(prior,edge-t);t=edge;prior=steps[k].keys;
+ }
+ span(prior,Math.max(0,now-t));
+}
 function frame(ts){
  requestAnimationFrame(frame);
- var now=ts/1000,dt=Math.min(0.05,Math.max(0,now-lastT));lastT=now;
+ // Version 27.5: the game advances by the real elapsed time (no 50 ms cap). A stall over 500 ms pauses play and lets go of the controls.
+ var now=ts/1000,elapsed=Math.max(0,now-lastT),dt=Math.min(.05,elapsed);lastT=now;
+ if(elapsed>.500001&&running()){setPaused(true);elapsed=0;}
  var inp=(DD.Input&&DD.Input.read&&safe(function(){return DD.Input.read();}))||{};
  if(PUR)PUR.tick();
  if(inp.pause){if(upsell)closeUpsell();else if(optionsOpen)closeOptions();else if(claudeBusy)cancelClaude();else if(started)setPaused(!paused);}
@@ -9495,7 +9548,8 @@ function frame(ts){
    if(game.introHold&&game.state.mode==='intro'&&(inp.any||inp.menuSelect||introTap)&&performance.now()-screenAt>350){game.introHold=false;game.state.modeT=Math.max(game.state.modeT,1.3);}
    introTap=false;
    game.camSnap=reduced;
-   safe(function(){game.update(dt,inp);});
+   if(justResumed){elapsed=0;justResumed=false;}
+   safe(function(){integrate(game,inp,now,elapsed);});
    safe(function(){paStep(dt,game.state);});
    var evs=safe(function(){return game.drainEvents();})||[];
    for(var i=0;i<evs.length;i++){var ev=evs[i];
@@ -9503,9 +9557,9 @@ function frame(ts){
     if(ev.type==='hint')toast(ev.up?HINTS_UP[Math.floor(Math.random()*HINTS_UP.length)]:HINTS[Math.floor(Math.random()*HINTS.length)]);
     if(SHUT_LINES[ev.type]&&!(ev.type==='lamp'&&ev.lit>1)){ // Version 24: the stockroom shutter (the toast drops low while it is in view)
      var sh=game.state.shutter,low=!!(sh&&Math.abs(game.state.player.y-(sh.y1+sh.y2)/2)<DD.C.H*0.8); // he is near it, so it is (or soon will be) in view
-     toast(SHUT_LINES[ev.type]);$('dd-toast').classList.toggle('dd-low',low);}
+     toast(SHUT_LINES[ev.type],3200,true);}
     // Version 24: the first time the safety inspector comes out on this device, the narrator says what he does (once)
-    if(ev.type==='spawn'&&ev.hazard==='inspector'&&!lsGet('dd.seen.inspector')){lsSet('dd.seen.inspector','1');toast(INSPECT_NOTE,4500);}
+    if(ev.type==='spawn'&&ev.hazard==='inspector'&&!lsGet('dd.seen.inspector')){lsSet('dd.seen.inspector','1');toast(INSPECT_NOTE,4500,true);}
     if(DD.Play)DD.Play.onEvent(ev); // Version 23 (gameplay): streak / item pop-ups
     if(ev.type==='levelStart')voiceLazy();
     if(ev.type==='levelStart'&&kind==='story'&&game.state.levelIndex>=game.state.levelCount-1&&DD.Audio&&DD.Audio.loadMusic)safe(function(){DD.Audio.loadMusic();}); // Version 27.1: the ending's music, only once the last floor starts
@@ -9513,7 +9567,7 @@ function frame(ts){
     if(paCtl){if(ev.type==='levelStart')paCtl.reset(game&&game.state&&game.state.levelIndex);else paCtl.cue(ev.type);} // Version 24: PA stays out of the way of cues
     if(!(ev.type==='gameWon'&&!reduced&&kind==='story'&&DD.Celebrate))aplay(ev); // the celebration has its own fanfare
     safe(function(){renderer.onEvent(ev,game.state);if(DD.Shutter)DD.Shutter.onEvent(ev,game.state,reduced);});}
-   if(!inspSeen&&game.state.mode==='playing'&&game.state.enemies.some(function(e){return e.type==='inspector';})){inspSeen=true;if(!lsGet('dd.seen.inspector')){lsSet('dd.seen.inspector','1');toast(INSPECT_NOTE,4500);}}
+   if(!inspSeen&&game.state.mode==='playing'&&game.state.enemies.some(function(e){return e.type==='inspector';})){inspSeen=true;if(!lsGet('dd.seen.inspector')){lsSet('dd.seen.inspector','1');toast(INSPECT_NOTE,4500,true);}}
    chk();
   }else{if(paShown)paHide();if(!started){safe(function(){attractTick(dt);});chk();}}
   var s=game.state,ss=shownGame().state;lastMode=s.mode;hud(ss);if(started&&s.score>hiGet(runDiff))hudCache['dd-hi']=null;
@@ -9773,6 +9827,7 @@ function initClaude(){
   Promise.resolve(c.use('sample')).then(function(f){if(typeof f==='function'&&f.json&&DD.Gen&&DD.Gen.validate){sampleFn=f;$('dd-claude').hidden=false;}}).catch(function(){});}catch(e){}}
 
 function bind(){
+ document.querySelectorAll('[data-size-pick]').forEach(function(b){b.addEventListener('click',function(e){cfg.tsize=b.dataset.sizePick;applyTouch();save();if(e.detail)b.blur();});});
  var click=function(id,f){$(id).addEventListener('click',function(e){
   if(performance.now()-screenAt<450&&e.detail===0&&ov.contains(e.currentTarget))return;
   initAudio();f(e);if(e.detail)e.currentTarget.blur();});};
@@ -9780,13 +9835,13 @@ function bind(){
  click('dd-play',function(){startGame('story');});
  click('dd-levelsbtn',function(){ui();levelsOpen=true;});click('dd-lvclose',function(){ui();levelsOpen=false;});
  $('dd-lvgrid').addEventListener('click',lvPick);
- window.addEventListener('keydown',function(e){if(e.code==='Escape'&&levelsOpen&&!started&&!upsell){levelsOpen=false;ui();}});
+ window.addEventListener('keydown',function(e){if(e.code!=='Escape'||!levelsOpen||started)return;if(upsell){e.preventDefault();closeUpsell();ui();return;}levelsOpen=false;ui();});
 click('dd-random',function(){if(ST&&!ST.overtimeOK(0))return openUpsell('overtime');startGame('random');});
  bindStore(click,again);bindPromo(click);
  click('dd-claude',askClaude);click('dd-cl-cancel',cancelClaude);
  click('dd-again',again);click('dd-w-again',function(){if(!game||game.state.mode!=='won')return;if(hasGen())winContinue();else again();});
  $('dd-stage').addEventListener('pointerdown',function(){if(game&&game.state&&game.state.collapse&&game.state.mode==='dying')skipQ=true;},{passive:true});
- click('dd-resume',function(){ui();paused=false;});{var ise=ov.querySelector('[data-s="intro"]');if(ise)ise.addEventListener('click',function(){introTap=true;});var stg=$('dd-stage');if(stg)stg.addEventListener('pointerdown',function(){if(celeb)celebSkipQ=true;});}
+ click('dd-resume',function(){ui();setPaused(false);});{var ise=ov.querySelector('[data-s="intro"]');if(ise)ise.addEventListener('click',function(){introTap=true;});var stg=$('dd-stage');if(stg)stg.addEventListener('pointerdown',function(){if(celeb)celebSkipQ=true;});}
 click('dd-quit',function(){ui();toTitle();});
  click('dd-o-title',toTitle);click('dd-w-title',toTitle);
  click('dd-pausebtn',function(){ui();if(optionsOpen)closeOptions();else setPaused(!paused);});
