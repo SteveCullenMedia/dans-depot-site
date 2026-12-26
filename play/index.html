@@ -165,9 +165,10 @@ html.dd-has-touch .dd-sndhint{display:block}
 .dd-vols .dd-btn{min-width:58px}
 #dd-toast.dd-low{top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px))} /* Version 24: clear of the stockroom shutter */
 /* Version 27.5: the inspector and shutter notices sit on the HUD bar, never over the floor or the touch controls */
-#dd-root #dd-toast.dd-hudnote{top:0!important;bottom:auto;min-height:var(--dd-hudh,48px);display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;width:max-content;max-width:calc(100% - 12px);padding:3px 10px;font-size:12px;line-height:1.15;z-index:31}
-#dd-root[data-skin="1985"] #dd-toast.dd-hudnote{font-size:8px;line-height:1.5}
-@media(min-aspect-ratio:1/1){#dd-root #dd-toast.dd-hudnote{left:6px;transform:none;max-width:calc(100% - 230px);opacity:0}#dd-root #dd-toast.dd-hudnote.on{opacity:1}}
+#dd-root #dd-toast.dd-hudnote{top:calc(var(--dd-hudh,48px) + 2px)!important;bottom:auto;text-align:center;box-sizing:border-box;width:max-content;max-width:calc(100% - 12px);padding:3px 10px;font-size:12px;line-height:1.15;z-index:31}
+#dd-root:has(#dd-pa.on) #dd-toast.dd-hudnote{top:calc(var(--dd-hudh,48px) + 58px)!important}
+#dd-root[data-skin="1985"] #dd-toast.dd-hudnote{font-size:7px;line-height:1.35}
+@media(orientation:landscape){#dd-root #dd-toast.dd-hudnote{display:flex;align-items:center;justify-content:center}}
 .dd-padline{margin:2px 0 0;max-width:340px;font-size:12.5px;line-height:1.35;color:var(--dd-muted)}
 .dd-padline.dd-padok{color:var(--dd-accent)}.dd-padline.dd-padbad{color:var(--dd-danger)}
 .dd-padhud{display:inline-flex;align-items:center;color:var(--dd-accent)}.dd-padhud[hidden]{display:none}.dd-padhud svg{width:22px;height:16px;fill:currentColor}
@@ -293,6 +294,7 @@ html.dd-has-touch .dd-sndhint{display:block}
 @keyframes dd-start{50%{transform:scale(1.04)}}
 .dd-title .dd-padline,.dd-title .dd-sndhint{text-shadow:0 1px 3px #000;background:rgba(22,19,15,.6);padding:1px 8px}
 .dd-title .dd-padline:empty{display:none}
+.dd-title .dd-padline{max-width:min(620px,100%);background:rgba(22,19,15,.92);padding:3px 10px;border:1px solid var(--dd-steel);text-wrap:balance}
 @media (max-aspect-ratio:1/1){#dd-root[data-screen="title"] #dd-stage{align-items:flex-start}}
 @media (min-aspect-ratio:4/3) and (max-height:620px){
   .dd-menu{display:flex;flex-wrap:wrap;justify-content:center;width:auto;gap:8px}
@@ -556,7 +558,7 @@ html.dd-has-touch .dd-sndhint{display:block}
 @media (max-height:900px){.dd-endgate .dd-mlogo{display:none}}
 .dd-gcol{display:contents}
 /* while initials are being entered the perks step aside, so the card fits a phone without scrolling */
-.dd-endgate:has(.dd-ini) .dd-perks{display:none}
+.dd-endgate:has(.dd-ini:not([hidden])) .dd-perks{display:none}
 @media (max-width:480px){.dd-endgate{gap:6px;padding-top:20px;padding-bottom:14px}.dd-endgate .dd-quip{font-size:14px;line-height:1.3}}
 #dd-root[data-skin="1985"] .dd-endgate .dd-quip{font-size:9px}
 /* phone on its side: two columns (the sell on the left, initials and the way out on the right) */
@@ -604,7 +606,47 @@ html.dd-has-touch .dd-sndhint{display:block}
 /* Version 27.5 small fixes */
 @media(max-width:960px){#dd-root[data-skin="1985"] .dd-level .dd-name{font-size:9px;white-space:normal;line-height:1.35}}
 @media(pointer:coarse){#dd-hud .dd-btn.dd-small{min-height:44px;min-width:44px}.dd-optpanel .dd-btn{min-height:44px}}
-@media(max-aspect-ratio:1/1){#dd-root .dd-optpanel{max-height:calc(100dvh - var(--dd-hudh,48px) - 18px);overflow:auto}#dd-root .dd-optpanel #dd-optclose{bottom:0;position:sticky;flex-shrink:0;background:var(--dd-panel);box-shadow:0 -8px 0 var(--dd-panel)}}
+@media(max-aspect-ratio:1/1){#dd-root .dd-optpanel{max-height:calc(100dvh - var(--dd-hudh,48px) - 18px);overflow:auto}#dd-root .dd-optpanel #dd-optclose{bottom:0;position:sticky;flex-shrink:0;box-shadow:0 -8px 0 var(--dd-panel),0 18px 0 var(--dd-panel),4px 4px 0 var(--dd-danger)}}
+/* Version 27.6: the way out of a tall card is always on screen (sticky footer with a solid backing), and phone-landscape menus get 44 px targets */
+#dd-root .dd-card .dd-howbtns,#dd-root .dd-endwon .dd-endbtns,#dd-root .dd-endover .dd-endbtns{position:sticky;bottom:0;z-index:3;background:var(--dd-panel);box-shadow:0 -6px 0 var(--dd-panel),0 18px 0 var(--dd-panel);align-self:stretch;justify-content:center}
+@media(pointer:coarse){.dd-menu .dd-btn{min-height:44px!important}.dd-slot .dd-btn{min-height:44px!important}#dd-g-restore,#dd-u-restore{min-height:44px}.dd-howbtns .dd-btn,.dd-endbtns .dd-btn{min-height:44px}}
+/* Version 27.6: while initials are up on a short window, the win card drops its extras so Save is not under the pinned buttons */
+@media (max-height:900px){#dd-root .dd-endwon .dd-mlogo,#dd-root .dd-endwon:has(.dd-ini) .dd-walkie,#dd-root .dd-endwon:has(.dd-ini) .dd-trophy,#dd-root .dd-endwon:has(.dd-ini) .dd-quip{display:none}}
+@media (min-aspect-ratio:4/3) and (max-height:460px){
+  /* the win and game-over cards take the whole screen, like Options, so nothing is cut off */
+  #dd-root[data-screen="won"] #dd-ov,#dd-root[data-screen="over"] #dd-ov{top:0;z-index:20;padding:4px 8px}
+  #dd-root .dd-endwon:not([hidden]){max-width:min(780px,100%);display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:22px;row-gap:5px;padding:14px 18px 8px}
+  #dd-root .dd-endwon .dd-plate{grid-column:1/-1;justify-self:center}
+  #dd-root .dd-endwon .dd-trophy,#dd-root .dd-endwon .dd-mlogo{display:none}
+  #dd-root .dd-endwon .dd-approved,#dd-root .dd-endwon .dd-scorerow,#dd-root .dd-endwon #dd-w-hi{grid-column:1;justify-self:center;margin:0}
+  #dd-root .dd-endwon [data-entry]{grid-column:2;grid-row:2/span 4;margin:0;gap:3px}
+  #dd-root .dd-endwon [data-entry] .dd-letter{font-size:22px}
+  #dd-root .dd-endwon .dd-endbtns{grid-column:1;display:flex;flex-direction:column;align-items:center;gap:6px;position:static;box-shadow:none}
+}
+/* Version 27.6: a phone held upright: "Full depot $4.99" gets the whole row so the price is never cut off */
+.dd-menu #dd-getbtn{grid-column:1/-1}
+/* Version 27.6: the floor notices (M4) on the intro card */
+.dd-learn{list-style:none;margin:8px 0 0;padding:0;text-align:left;display:flex;flex-direction:column;gap:5px;max-width:34ch}
+.dd-learn:empty{display:none}
+.dd-learn li{background:var(--dd-panel);border-left:4px solid var(--dd-accent);padding:4px 8px;font:500 15px/1.25 var(--dd-font-t);color:var(--dd-ink);box-shadow:2px 2px 0 rgba(0,0,0,.5)}
+#dd-root[data-skin="1985"] .dd-learn li{font-size:8px;line-height:1.7}
+@media (max-height:420px){.dd-learn{gap:3px;margin-top:4px;max-width:48ch}.dd-learn li{font-size:13px;line-height:1.2;padding:2px 7px}#dd-root[data-skin="1985"] .dd-learn li{font-size:7px;line-height:1.6}}
+.dd-padrow[hidden]{display:none!important}
+/* Version 27.6: 44 px targets in phone-landscape Options; if that makes the card scroll, Done stays in the top right corner */
+@media (pointer:coarse) and (min-aspect-ratio:4/3) and (max-height:620px){
+  #dd-root .dd-optpanel .dd-btn.dd-small{min-height:44px}
+  #dd-root .dd-optpanel{padding-top:8px}
+  #dd-root .dd-optpanel [data-size-pick]{min-width:44px}
+  #dd-root[data-skin="1985"] .dd-optlist>.dd-volopt .dd-lab{font-size:7px}
+  #dd-root .dd-optpanel #dd-optclose{position:sticky;top:0;right:auto;align-self:flex-end;order:-1;margin:0 0 -40px;min-height:44px;width:auto;z-index:4;flex-shrink:0}
+}
+@media (max-aspect-ratio:1/1){#dd-root .dd-optpanel .dd-optlist{margin-bottom:10px}}
+@media (pointer:coarse){.dd-card>.dd-btn{min-height:44px}}
+/* Version 27.6: with notices on it, the floor card is kept short on a phone on its side, and the thumb controls fade out (they still take taps) */
+@media (max-height:420px){#dd-root .dd-mini:has(.dd-learn li){padding:12px 14px 8px;gap:3px}#dd-root .dd-mini:has(.dd-learn li) .dd-quip{display:none}#dd-root .dd-mini:has(.dd-learn li) h2{font-size:17px!important;padding:6px 10px 4px}#dd-root .dd-mini:has(.dd-learn li) .dd-tapgo{margin-top:4px;padding:5px 8px;font-size:12px}}
+#dd-root[data-screen="intro"]:has(.dd-learn li) #dd-touch{opacity:0}
+#dd-root .dd-foldbtn{min-height:44px}
+.dd-entry [hidden]{display:none!important}
 /* Dan's Depot web demo layer (web/demo/demo.css): the email card and the studio mark, dressed for both looks. */
 :root{--cs-mark:url(data:image/png;base64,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)}
 .cs-mark{display:inline-block;width:1.59em;height:1em;flex:none;background:currentColor;-webkit-mask-image:var(--cs-mark);mask-image:var(--cs-mark);
@@ -681,7 +723,7 @@ html.dd-has-touch .dd-sndhint{display:block}
   <header id="dd-hud">
     <div class="dd-cell dd-score"><span class="dd-lab">Score</span><span class="dd-val" id="dd-score">0</span></div>
     <div class="dd-cell dd-hi"><span class="dd-lab">Hi</span><span class="dd-val" id="dd-hi">0</span></div>
-    <div class="dd-cell dd-level"><span class="dd-lab" id="dd-lvn">Level 1/15</span><span class="dd-lab dd-dn" id="dd-dn"></span><span class="dd-val dd-name" id="dd-lvname">-</span></div>
+    <div class="dd-cell dd-level"><span class="dd-lab" id="dd-lvn">Floor 1/15</span><span class="dd-lab dd-dn" id="dd-dn"></span><span class="dd-val dd-name" id="dd-lvname">-</span></div>
     <div class="dd-cell dd-lives" title="Lives"><span class="dd-lab">Lives</span><span class="dd-val"><svg class="dd-hat" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 10h14v2H1z"/><path d="M3 9a5 5 0 0 1 10 0z"/><path d="M7 2h2v4H7z" class="dd-hat-rib"/></svg><span id="dd-lives">7</span></span></div>
     <div class="dd-cell dd-bonus"><span class="dd-lab">Bonus</span><span class="dd-val" id="dd-bonus">0</span></div>
     <div class="dd-cell dd-bombs"><span class="dd-lab">Bombs</span><span class="dd-val" id="dd-bombs">0</span></div>
@@ -716,11 +758,11 @@ html.dd-has-touch .dd-sndhint{display:block}
         <button type="button" class="dd-btn" id="dd-title-opts">Options</button>
         <button type="button" class="dd-btn dd-buy" id="dd-getbtn" hidden>Get the app</button>
       </div>
-      <div class="dd-devrow" id="dd-devrow" hidden><span class="dd-lab">Testing: pick a level</span>
-        <button type="button" class="dd-btn dd-small" id="dd-devprev" aria-label="Previous level">&lt;</button>
+      <div class="dd-devrow" id="dd-devrow" hidden><span class="dd-lab">Testing: pick a floor</span>
+        <button type="button" class="dd-btn dd-small" id="dd-devprev" aria-label="Previous floor">&lt;</button>
         <span class="dd-devlv" id="dd-devlv" aria-live="polite">-</span>
-        <button type="button" class="dd-btn dd-small" id="dd-devnext" aria-label="Next level">&gt;</button>
-        <button type="button" class="dd-btn dd-small" id="dd-devplay">Play this level</button></div>
+        <button type="button" class="dd-btn dd-small" id="dd-devnext" aria-label="Next floor">&gt;</button>
+        <button type="button" class="dd-btn dd-small" id="dd-devplay">Play this floor</button></div>
       <p class="dd-padline" id="dd-padline" role="status" aria-live="polite"></p>
       <p class="dd-sndhint">No sound? Check the mute switch / silent mode.</p>
       <p class="dd-err" id="dd-err" hidden></p>
@@ -788,7 +830,7 @@ html.dd-has-touch .dd-sndhint{display:block}
         <div class="dd-opt dd-volopt"><span class="dd-lab" id="dd-l-vpa">Announce&shy;ments</span>
           <span class="dd-seg dd-vols" role="group" aria-labelledby="dd-l-vpa" id="dd-vol-pa" data-vol="pa"></span></div>
         <div class="dd-opt dd-padrow"><span class="dd-lab">Controller</span><span class="dd-padtxt" id="dd-padstate" role="status">-</span></div>
-        <div class="dd-opt dd-padrow"><span class="dd-lab">Button test</span><span class="dd-padtxt" id="dd-padtest">-</span></div>
+        <div class="dd-opt dd-padrow" id="dd-padtestrow" hidden><span class="dd-lab">Button test</span><span class="dd-padtxt" id="dd-padtest">-</span></div>
         <div class="dd-opt"><span class="dd-lab" id="dd-l-tb">Turbo boots</span>
           <button type="button" class="dd-btn dd-small" id="dd-tbopt" aria-pressed="true" aria-labelledby="dd-l-tb dd-tbopt">On</button></div>
         <div class="dd-opt"><span class="dd-lab" id="dd-l-bd">Backdrop</span>
@@ -812,9 +854,10 @@ html.dd-has-touch .dd-sndhint{display:block}
       <button type="button" class="dd-btn" id="dd-cl-cancel">Cancel</button>
     </section>
     <section class="dd-screen dd-card dd-mini" data-s="intro" hidden>
-      <p class="dd-lab" id="dd-i-n">Level 1 of 15</p>
+      <p class="dd-lab" id="dd-i-n">Floor 1 of 15</p>
       <h2 id="dd-i-name">-</h2>
       <p class="dd-quip" id="dd-i-quip"></p>
+      <ul class="dd-learn" id="dd-i-learn" aria-label="Depot notices"></ul>
       <p class="dd-tapgo" id="dd-i-tap" hidden>Tap to start the clock</p>
     </section>
     <section class="dd-screen dd-card" data-s="paused" hidden>
@@ -826,7 +869,7 @@ html.dd-has-touch .dd-sndhint{display:block}
     <section class="dd-screen dd-card dd-mini dd-end dd-endclear" data-s="clear" hidden>
       <div class="dd-plate"><svg class="dd-bombico" viewBox="0 0 26 24" aria-hidden="true"><circle cx="10" cy="14" r="8.5" fill="#16130F"/><circle cx="6.8" cy="10.8" r="2.3" fill="#5B6B7A"/><rect x="13.6" y="4.4" width="4.6" height="3.6" transform="rotate(32 15.9 6.2)" fill="#16130F"/><path d="M17.4 5.2q2.6-4.4 6.2-2.6" stroke="#16130F" stroke-width="1.6" fill="none" stroke-linecap="round"/><g class="dd-spk"><circle cx="23.8" cy="2.8" r="2.4" fill="#E2412E"/><circle cx="23.8" cy="2.8" r="1" fill="#FFE07A"/></g></svg><h2 id="dd-c-title">Defused</h2></div>
       <div class="dd-confetti dd-conf3" id="dd-c-conf" aria-hidden="true" hidden><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <p class="dd-stamp" id="dd-c-stamp">Level 1 clear</p>
+      <p class="dd-stamp" id="dd-c-stamp">Floor 1 clear</p>
       <div class="dd-pips" id="dd-c-pips" aria-hidden="true"></div>
       <div class="dd-stars" id="dd-c-stars"></div><!-- Version 23 (gameplay): stars -->
       <p class="dd-quip" id="dd-c-line">Another one not exploded.</p>
@@ -865,7 +908,7 @@ html.dd-has-touch .dd-sndhint{display:block}
       <canvas class="dd-mlogo" aria-hidden="true"></canvas>
       <div class="dd-gcol">
       <div class="dd-plate"><svg class="dd-bombico" viewBox="0 0 26 24" aria-hidden="true"><circle cx="10" cy="14" r="8.5" fill="#16130F"/><circle cx="6.8" cy="10.8" r="2.3" fill="#5B6B7A"/><rect x="13.6" y="4.4" width="4.6" height="3.6" transform="rotate(32 15.9 6.2)" fill="#16130F"/><path d="M17.4 5.2q2.6-4.4 6.2-2.6" stroke="#16130F" stroke-width="1.6" fill="none" stroke-linecap="round"/><g class="dd-spk"><circle cx="23.8" cy="2.8" r="2.4" fill="#E2412E"/><circle cx="23.8" cy="2.8" r="1" fill="#FFE07A"/></g></svg><h2 id="dd-g-title">Free shift over</h2></div>
-      <p class="dd-stamp" id="dd-g-stamp">Level 1 clear</p>
+      <p class="dd-stamp" id="dd-g-stamp">Floor 1 clear</p>
       <p class="dd-quip" id="dd-g-line"></p>
       <div class="dd-grun" id="dd-g-run"><div class="dd-scorerow"><p class="dd-big"><span id="dd-g-score">0</span></p><span class="dd-best" id="dd-g-best" hidden>New best</span></div>
       <p class="dd-lab" id="dd-g-hi">Hi 0</p></div>
@@ -879,13 +922,13 @@ html.dd-has-touch .dd-sndhint{display:block}
       <p class="dd-pstat" id="dd-g-stat" role="status" aria-live="polite"></p>
       </div>
       <div class="dd-gcol">
-      <div class="dd-entry" data-entry hidden></div>
       <ul class="dd-perks" id="dd-g-perks"></ul>
       <div class="dd-endbtns">
         <button type="button" class="dd-btn" id="dd-g-daily">Daily floor</button>
         <button type="button" class="dd-btn" id="dd-g-again">Play again</button>
         <button type="button" class="dd-btn" id="dd-g-back">Title</button>
       </div>
+      <div class="dd-entry" data-entry hidden></div>
       </div>
     </section>
     <!-- Web promo (Dec 10): "More in the depot", shown on the web build only, between a cleared floor and the next free one -->
@@ -2204,8 +2247,11 @@ var makers={
     var cy=g.state.cam.y||0,tops=[cy],j,ss; // (cy: the top of the view, 0 except on a tall floor)
     for(j=0;j<g.sups.length;j++){if(g.sups[j].k!=='g')continue;ss=g.surfaceAt(g.sups[j],x);if(ss!==null&&ss>=cy&&ss<Math.min(C.FLOOR,cy+C.H)-1)tops.push(ss+3);}
     var hy=tops[Math.floor(g.rand()*tops.length)];
-    if(surfaceBelow(g,x,hy+C.SACK_R+2)!==null||hy===cy)E.push({type:'sack',x:x,y:hy+C.SACK_R+1,hang:hy,vx:0,vy:0,r:C.SACK_R,warn:C.SACK_WARN,safe:true,anim:0,land:null});
-    if(inView(g,x,0,hy))g.emit('sackCreak',{x:x,y:hy});
+    var st=g.lv.start,under=surfaceBelow(g,x,hy+C.SACK_R+2);
+    // Version 27.6: the 40 px safe start applies to sacks too: none may fall through the spot he starts on
+    var onStart=st&&Math.abs(x-st.x)<C.SAFE_START&&hy<st.y&&(under===null||under>=st.y-C.PH);
+    if(!onStart&&(under!==null||hy===cy))E.push({type:'sack',x:x,y:hy+C.SACK_R+1,hang:hy,vx:0,vy:0,r:C.SACK_R,warn:C.SACK_WARN,safe:true,anim:0,land:null});
+    if(!onStart&&inView(g,x,0,hy))g.emit('sackCreak',{x:x,y:hy});
    }
    for(i=E.length-1;i>=0;i--){
     e=E[i];e.anim+=dt;
@@ -2310,6 +2356,9 @@ var makers={
  }
 };
 
+// Version 27.6: the death stamp's word for each cause (both looks)
+DD.DEATH_WORDS={inspector:'WRITTEN UP',fuse:'FUSED',forklift:'RUN OVER',sack:'SACKED',hook:'HOOKED',vent:'STEAMED',fall:'FELL',void:'FELL',blast:'BLOWN UP'};
+DD.deathWord=function(c){return DD.DEATH_WORDS[c]||'OFF DUTY';};
 DD.Hazards={
  TYPES:['fuses','forklift','sacks','hook','inspector','vent'],
  create:function(def,g){var f=makers[def.type];return f?f(def,g):null;},
@@ -2381,7 +2430,7 @@ DD.levels=[
   G(48,88,280,88),G(100,56,236,56)],
  ladders:[Ld(24,152,184),Ld(120,152,184),Ld(188,152,184),Ld(296,152,184),Ld(32,120,152),Ld(176,120,152),Ld(272,120,152),
   Ld(64,88,120),Ld(256,88,120),Ld(160,56,88)],
- bombs:[B(108,152),B(148,146),B(116,114),B(212,114,{fuse:50}),B(270,120),B(96,88),B(200,88),B(170,56,{fuse:26})],
+ bombs:[B(108,152),B(148,146),B(116,114),B(212,114,{fuse:50}),B(270,120),B(96,88),B(200,88),B(170,56,{fuse:32})],
  hazards:[{type:'fuses',max:1,every:8}]},
 
 {name:'Chain Reaction',quip:'Every defused bomb moves the furniture. Rude.',theme:5,time:2000,fuse:150,
@@ -4597,12 +4646,13 @@ function drawInspectorM(c,e,t){
  if(e.safe)inspBubbleM(c,x,y-20.5,'?',HZC,t);
  else if(near>.6)inspBubbleM(c,x,y-20.5,'!',HZR,t);
 }
-function drawWrittenUp(c,s,t){
- if(!s||s.mode!=='dying'||s.cause!=='inspector'||!s.player)return;
- var p=s.player,T=s.modeT||0,k=rm?1:Math.min(1,T/.14),sc=rm?1:1+(1-k)*1.5,str='WRITTEN UP',w,bw,bh=11,cx;
+// Version 27.6: the stamp says what got him, for every cause
+function drawDeathStamp(c,s,t){
+ if(!s||s.mode!=='dying'||!s.player||!s.cause)return;
+ var p=s.player,T=s.modeT||0,k=rm?1:Math.min(1,T/.14),sc=rm?1:1+(1-k)*1.5,str=DD.deathWord(s.cause),w,bw,bh=11,cx;
  c.save();c.font='7px Bungee,"Arial Black",Impact,sans-serif';w=c.measureText(str).width;bw=w+8;
  cx=Math.max(VX+bw/2+10,Math.min(VX+W-bw/2-10,p.x)); // clear of the edges, rotation and shadow included
- c.translate(cx,Math.max(VY+bh,p.y-7));c.rotate(-.14);c.scale(sc,sc);c.globalAlpha=rm?1:Math.min(1,T*10);
+ c.translate(cx,Math.max(VY+bh,Math.min(VY+H-bh,p.y-7)));c.rotate(-.14);c.scale(sc,sc);c.globalAlpha=rm?1:Math.min(1,T*10);
  c.fillStyle=HZR;c.fillRect(-bw/2+1.6,-bh/2+1.6,bw,bh); // hard red shadow
  c.fillStyle=HZC;c.fillRect(-bw/2,-bh/2,bw,bh);
  c.strokeStyle=HZR;c.lineWidth=.9;c.strokeRect(-bw/2+1,-bh/2+1,bw-2,bh-2);
@@ -5018,6 +5068,20 @@ function drawDark(c,p,t){
  g.addColorStop(0,'rgba(3,4,12,0)');g.addColorStop(.45,'rgba(3,4,12,.55)');g.addColorStop(1,'rgba(3,4,12,.965)');
  c.fillStyle=g;c.fillRect(-12,-12,W+24,H+24);
 }
+// Version 27.6: every lit fuse tip shows through the blackout, so Fizz can find bombs and judge their timers
+function drawDarkSparks(c,s,t){
+ var i,b,n=0;
+ c.save();c.translate(-VX,-VY);c.globalCompositeOperation='lighter';
+ for(i=0;i<s.bombs.length;i++){
+  b=s.bombs[i];if(b.got||b.gone||(b.held&&b.stock))continue;
+  var ft=b.fuseT,F=Math.max(.05,ft!=null?clamp(ft/150,.06,1):b.fuse==null?1:clamp(b.fuse,0,1)),stg=DD.fuseStage?DD.fuseStage(b):0,pt=fusePt(b.x,b.y,F),
+   col=['255,214,90','255,150,40','255,64,40','255,40,30'][stg],fl=rm?0:Math.sin(t*(14+stg*6)+i*3)*.5+.5,r=(3.4+stg*.7)*(1+fl*.3);
+  glow(c,col,pt[0],pt[1],r*2.2,.7);c.fillStyle='rgba('+col+',.95)';c.beginPath();c.arc(pt[0],pt[1],.8+stg*.18,0,TAU);c.fill();
+ }
+ for(i=0;i<s.enemies.length;i++){var e=s.enemies[i];if(e.type!=='fuse')continue;
+  glow(c,'255,150,60',e.x,e.y,8,.75);c.fillStyle='rgba(255,220,140,.95)';c.beginPath();c.arc(e.x,e.y,1,0,TAU);c.fill();}
+ c.globalCompositeOperation='source-over';c.globalAlpha=1;c.restore();
+}
 function drawMotes(c,t,th){
  if(!motes){var R=rng(5);motes=[];for(var i=0;i<18;i++)motes.push({x:R()*W,y:R()*H,vx:2+R()*5,vy:2+R()*6,f:.5+R()*1.5,r:.35+R()*.45,a:.2+R()*.35});}
  c.globalCompositeOperation='lighter';c.fillStyle='rgb('+th.haze+')';
@@ -5092,7 +5156,7 @@ function drawCollapse(c,s,t,th,view,cl){
   drawGirders(CS.g.x,s,t,th);drawCraters(CS.g.x,s,t,th);drawMovers(CS.g.x,s,t);drawSprings(CS.g.x,s);
  }
  var o=CS.o.x;o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,CS.o.c.width,CS.o.c.height);o.setTransform(cs,0,0,cs,-VX*cs,-VY*cs);
- drawPickups(o,s,t);drawBombs(o,s,t);drawEnemies(o,s,t);drawFizz(o,s,view);drawWrittenUp(o,s,t);
+ drawPickups(o,s,t);drawBombs(o,s,t);drawEnemies(o,s,t);drawFizz(o,s,view);drawDeathStamp(o,s,t);
  if(T>=cl.dur)return;
  if(!rm&&T<CC.COLLAPSE_FINAL)shk(.12,.35+1.3*Math.min(1,T/2.2));
  var fade=rm?clamp(1-(T-.8)/1.9,0,1):1,still={dx:0,dy:0,a:0},list=CS.pieces,objs=DD.collapseObjects(s);
@@ -5156,7 +5220,7 @@ function draw(c,s,view){
  if(cl)drawCollapse(c,s,t,th,view,cl);else{
  if(DD.Shutter)DD.Shutter.back(c,s,t,'modern',rm); // Version 24
  drawRopes(c,s,t);drawLadders(c,s);drawGirders(c,s,t,th);drawCraters(c,s,t,th);drawPickups(c,s,t);drawMovers(c,s,t);drawSprings(c,s);
- drawBombs(c,s,t);if(s.level.wind){c.translate(VX,VY);drawWind(c,s.level.wind,rm?0:t,th);c.translate(-VX,-VY);}drawEnemies(c,s,t);drawFizz(c,s,view);drawWrittenUp(c,s,t);drawDraft(c,s,t);if(DD.Shutter)DD.Shutter.front(c,s,t,'modern',rm,VY);}
+ drawBombs(c,s,t);if(s.level.wind){c.translate(VX,VY);drawWind(c,s.level.wind,rm?0:t,th);c.translate(-VX,-VY);}drawEnemies(c,s,t);drawFizz(c,s,view);drawDeathStamp(c,s,t);drawDraft(c,s,t);if(DD.Shutter)DD.Shutter.front(c,s,t,'modern',rm,VY);}
  if(s.player.st==='win'&&!rm){winAcc+=dt*16;while(winAcc>=1){winAcc--;confetti(s.player.x,s.player.y,1);}}
  for(var i=0;i<s.girders.length;i++){var g=s.girders[i];if(g.on&&g.kind==='crumble'&&g.crumble>0&&Math.random()<dt*10)dust(g.x1+Math.random()*(g.x2-g.x1),g.y1+4,1,.5,0);}
  drawParts(c,t);
@@ -5166,7 +5230,7 @@ function draw(c,s,view){
   if(ug>0){ // V23: the screen edges flush red as a fuse runs out (steady, not pulsing, under reduced motion)
    var uv=urgeSprite(),ua=(.16+.34*ug)*(rm?.6:.55+.45*Math.sin(t*(7+ug*8)));c.globalAlpha=Math.max(0,Math.min(.6,ua));c.drawImage(uv,0,0,W,H);c.globalAlpha=1;}}
  if(cl)collapseOverlay(c,cl,t);
- if(s.level.dark&&!(cl&&cl.t>.4))drawDark(c,{x:s.player.x-VX,y:s.player.y-VY},t);
+ if(s.level.dark&&!(cl&&cl.t>.4)){drawDark(c,{x:s.player.x-VX,y:s.player.y-VY},t);drawDarkSparks(c,s,t);}
  c.restore();
 }
 // Version 23 (hazards): a still icon of one hazard for the How to play hazard register
@@ -5615,10 +5679,10 @@ function star(c,x,y,r,diag){
 }
 
 function drawStamp85(s){
- if(!s||s.mode!=='dying'||s.cause!=='inspector'||!s.player)return;
- var p=s.player,T=s.modeT||0,str='WRITTEN UP',k=ctx_,w=92,bx;
+ if(!s||s.mode!=='dying'||!s.player||!s.cause)return;
+ var p=s.player,T=s.modeT||0,str=DD.deathWord(s.cause),k=ctx_,w=str.length*8+12,bx;
  if(!reducedM&&T<.1)return;
- bx=Math.round(Math.max(VX85+w/2+3,Math.min(VX85+320-w/2-3,p.x))-w/2);var by=Math.round(Math.max(VY85+8,p.y-16));
+ bx=Math.round(Math.max(VX85+w/2+3,Math.min(VX85+320-w/2-3,p.x))-w/2);var by=Math.round(Math.max(VY85+8,Math.min(VY85+192-18,p.y-16)));
  R(0,bx+3,by+3,w,13);R(1,bx,by,w,13);R(2,bx+1,by+1,w-2,11);
  k.save();k.font='8px "Press Start 2P",Menlo,Consolas,monospace';k.textAlign='center';k.textBaseline='middle';k.fillStyle=P[1];k.fillText(str,bx+w/2+1,by+7);k.restore();
 }
@@ -6088,6 +6152,11 @@ DD.renderers['1985']={name:'1985',
    ctx.fillStyle=P[0];ctx.beginPath();ctx.rect(0,0,320,192);
    ctx.moveTo(s.player.x-VX85+44,s.player.y-VY85-6);ctx.arc(s.player.x-VX85,s.player.y-VY85-6,44,0,Math.PI*2,true);
    ctx.fill('evenodd');
+   // Version 27.6: fuse sparks show through the dark (a square that flickers; colour and size climb as the fuse runs down)
+   var blink=reducedM?0:Math.floor(time*8)%2;
+   s.bombs.forEach(function(b){if(b.got||b.gone||(b.held&&b.stock))return;var st=DD.fuseStage?DD.fuseStage(b):0,x=Math.round(b.x-VX85),y=Math.round(b.y-VY85),sz=st>=2?5:4;
+    R([7,8,2,2][st],x-2,y-9,sz+blink,sz+blink);R(1,x-1,y-8,2,2);});
+   s.enemies.forEach(function(e){if(e.type!=='fuse')return;R(8,Math.round(e.x-VX85)-1,Math.round(e.y-VY85)-1,3,3);R(1,Math.round(e.x-VX85),Math.round(e.y-VY85),1,1);});
   }
   if(!cl){var ug85=0;for(i=0;i<s.bombs.length;i++){var ub=s.bombs[i];if(!ub.got&&!ub.gone&&ub.fuseT!=null&&ub.fuseT<8)ug85=1;}
    if(ug85&&(reducedM||Math.floor(time*5)%2===0)){R(10,0,0,320,2);R(10,0,190,320,2);R(10,0,0,2,192);R(10,318,0,2,192);}} // V23: red frame while a fuse is nearly out
@@ -8142,17 +8211,20 @@ var FD='"Bungee","Arial Black",Impact,sans-serif',FP='"Press Start 2P",Menlo,Con
 var K=['#000000','#FFFFFF','#9F4E44','#6ABFC6','#A057A3','#5CAB5E','#50459B','#C9D487','#A1683C','#6D5412','#CB7E75','#626262','#898989','#9AE29B','#887ECB','#ADADAD'];
 var pops=[],POP_T=1.1;
 function px(c,col,x,y,w,h){c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),w,h);}
+function rr(c,x,y,w,h,r){r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 // an item sitting on a surface at (q.x, q.y). Modern: brand colours, a soft bob; 1985: square pixels, two-frame blink
 function drawItem(c,q,t,retro,rm){
  var x=q.x,y=q.y;
  if(retro){
   var f=rm?0:Math.floor(t*4)%2,b=y-2-(f?1:0),cx=Math.round(x);
   px(c,K[11],cx-3,y-1,7,1); // shadow
-  if(q.type==='snips'){ // wire snips: red handles, steel jaws
-   px(c,K[2],cx-3,b-1,2,3);px(c,K[2],cx+2,b-1,2,3);px(c,K[2],cx-2,b-3,2,2);px(c,K[2],cx+1,b-3,2,2);
-   px(c,K[15],cx-1,b-5,3,2);px(c,K[15],cx-1,b-7,1,2);px(c,K[15],cx+1,b-7,1,2);px(c,K[1],cx,b-5,1,1);
-  }else if(q.type==='blanket'){ // folded blast blanket: grey with a yellow band
-   px(c,K[0],cx-4,b-6,9,7);px(c,K[12],cx-3,b-5,7,5);px(c,K[7],cx-3,b-3,7,1);px(c,K[2],cx+2,b-6,2,1);
+  if(q.type==='snips'){ // Version 27.6: open wire snips, an unmistakable X with red ring handles
+   px(c,K[0],cx-5,b-10,11,11);
+   for(var i=0;i<5;i++){px(c,K[15],cx-4+i*2,b-9+i*1,2,2);px(c,K[15],cx+3-i*2,b-9+i*1,2,2);}
+   px(c,K[2],cx-5,b-4,4,4);px(c,K[0],cx-4,b-3,2,2);px(c,K[2],cx+2,b-4,4,4);px(c,K[0],cx+3,b-3,2,2);px(c,K[7],cx,b-7,1,2);
+  }else if(q.type==='blanket'){ // Version 27.6: a rolled blast blanket, red straps round a grey roll with a spiral end
+   px(c,K[0],cx-6,b-8,13,9);px(c,K[12],cx-5,b-7,11,7);px(c,K[15],cx-5,b-7,11,2);px(c,K[2],cx-3,b-7,2,7);px(c,K[2],cx+1,b-7,2,7);
+   px(c,K[0],cx+3,b-6,3,5);px(c,K[15],cx+4,b-5,1,3);
   }else{ // petty cash: a green bill with a $
    px(c,K[0],cx-4,b-5,9,6);px(c,K[5],cx-3,b-4,7,4);px(c,K[13],cx-3,b-4,7,1);
    px(c,K[0],cx,b-4,1,4);px(c,K[0],cx-1,b-3,1,1);px(c,K[0],cx+1,b-2,1,1);
@@ -8162,19 +8234,20 @@ function drawItem(c,q,t,retro,rm){
   return;
  }
  var bob=rm?0:Math.sin(t*3+x*0.1)*0.8,gl=rm?0.25:0.22+0.12*Math.sin(t*4+x);
- c.save();c.translate(x,y-1.5+bob);
+ c.save();c.translate(x,y-1.5+bob);c.scale(1.35,1.35); // Version 27.6: bigger tokens
  c.globalAlpha=gl;c.fillStyle=Y;c.beginPath();c.arc(0,-3.5,7,0,7);c.fill();c.globalAlpha=1;
  c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.ellipse(0,1.5-bob,4.5,.9,0,0,7);c.fill();
- if(q.type==='snips'){
-  c.lineCap='round';c.strokeStyle=RED;c.lineWidth=1.8;
-  c.beginPath();c.moveTo(-3,0.5);c.lineTo(-0.6,-3.6);c.moveTo(3,0.5);c.lineTo(0.6,-3.6);c.stroke();
-  c.strokeStyle='#8FA0AF';c.lineWidth=1.1;c.beginPath();c.moveTo(-0.4,-3.4);c.lineTo(0.9,-7.2);c.moveTo(0.4,-3.4);c.lineTo(-0.9,-7.2);c.stroke();
-  c.fillStyle=SOOT;c.beginPath();c.arc(0,-3.6,0.9,0,7);c.fill();
- }else if(q.type==='blanket'){
-  c.fillStyle=SOOT;c.fillRect(-4.6,-6.6,9.2,7.2);c.fillStyle=STEEL;c.fillRect(-4,-6,8,6);
-  c.save();c.beginPath();c.rect(-4,-3.6,8,2);c.clip();c.fillStyle=Y;c.fillRect(-4,-3.6,8,2);c.fillStyle=SOOT;
-  for(var k=-6;k<6;k+=2.4){c.beginPath();c.moveTo(k,-1.6);c.lineTo(k+1.2,-1.6);c.lineTo(k+2.2,-3.6);c.lineTo(k+1,-3.6);c.fill();}c.restore();
-  c.fillStyle=RED;c.fillRect(1.6,-7.4,2,1.4);
+ if(q.type==='snips'){ // Version 27.6: open wire snips: two crossed steel blades and red ring handles
+  c.lineCap='round';c.strokeStyle=SOOT;c.lineWidth=2.6;c.beginPath();c.moveTo(-2.6,-1.6);c.lineTo(3.2,-8);c.moveTo(2.6,-1.6);c.lineTo(-3.2,-8);c.stroke();
+  c.strokeStyle='#C6D2E0';c.lineWidth=1.3;c.beginPath();c.moveTo(-.4,-4);c.lineTo(3.2,-8);c.moveTo(.4,-4);c.lineTo(-3.2,-8);c.stroke();
+  c.strokeStyle=RED;c.lineWidth=1.4;c.beginPath();c.arc(-2.9,-.9,1.7,0,7);c.stroke();c.beginPath();c.arc(2.9,-.9,1.7,0,7);c.stroke();
+  c.fillStyle=Y;c.beginPath();c.arc(0,-4,.9,0,7);c.fill();
+ }else if(q.type==='blanket'){ // Version 27.6: a rolled blast blanket: grey roll, red straps, spiral end
+  c.fillStyle=SOOT;rr(c,-6,-7.6,12,8.4,3.6);c.fill();c.fillStyle=STEEL;rr(c,-5.4,-7,10.8,7.2,3.2);c.fill();
+  c.fillStyle='rgba(255,255,255,.35)';c.fillRect(-4.6,-6.2,7.8,1.3);
+  c.fillStyle=RED;c.fillRect(-3.4,-7.1,1.7,7.4);c.fillRect(.6,-7.1,1.7,7.4);
+  c.fillStyle='#8FA0AF';c.beginPath();c.ellipse(4,-3.4,1.9,3.3,0,0,7);c.fill();c.strokeStyle=SOOT;c.lineWidth=.6;c.beginPath();c.ellipse(4,-3.4,1.9,3.3,0,0,7);c.stroke();
+  c.beginPath();c.arc(4,-3.4,.9,0,5);c.stroke();
  }else{
   // petty cash: a banded wad (two fanned bills under a $ band) with a gold coin that spins on top, and a twinkle
   c.save();c.rotate(-.2);c.fillStyle=SOOT;c.fillRect(-5.6,-6.6,9.6,6.2);c.fillStyle='#3E8A4C';c.fillRect(-5,-6,8.4,5);c.restore();
@@ -8994,7 +9067,7 @@ var DEV_LEVEL_SELECT=false;
 var devIdx=0,devRun=false,DEV_OVERTIME=10;
 // said once on a scrolling floor when the screen he can see is done and he has not found the way on
 var inspSeen=false;
-var INSPECT_NOTE='Notice: the safety inspector walks Fizz\u2019s exact route, a few seconds behind. If Fizz stops, Fizz gets written up.';
+var INSPECT_NOTE='Notice: the inspector walks Fizz\u2019s route. Stop, and Fizz gets written up.';
 function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 var HINTS=['Notice: the counter still says bombs. Fizz has checked this room twice.','Notice: the depot does not end where the paint does.','Notice: Fizz is reminded that walls are usually marked as walls.'];
@@ -9143,7 +9216,12 @@ function applyTouch(){
  document.querySelectorAll('[data-size-pick]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.sizePick===cfg.tsize));});
  var w=$('dd-swapopt');w.textContent=cfg.swap?'On':'Off';w.setAttribute('aria-pressed',String(cfg.swap));
  var I=DD.Input;if(I){if(I.setTouchMode)safe(function(){I.setTouchMode(cfg.touch);});if(I.setSwapped)safe(function(){I.setSwapped(cfg.swap);});if(I.setTouchSize)safe(function(){I.setTouchSize(cfg.tsize);});}}
-function toast(t,ms,hud){var f=$('dd-toast');f.classList.remove('dd-low');f.classList.toggle('dd-hudnote',!!hud);f.textContent=t;f.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){f.classList.remove('on');},ms||2600);}
+function toast(t,ms,hud){var f=$('dd-toast');f.classList.remove('dd-low');f.classList.toggle('dd-hudnote',!!hud);f.textContent=t;f.classList.add('on');noteSpot(f,hud);clearTimeout(toast.h);toast.h=setTimeout(function(){f.classList.remove('on');},ms||2600);}
+function noteSpot(f,hud){var st=f.style;['left','top','width','max-width','height','transform'].forEach(function(k){st.removeProperty(k);});
+ if(!hud||!(window.innerWidth>window.innerHeight))return;
+ var b=document.querySelector&&document.querySelector('#dd-hud .dd-btns'),r=b&&b.getBoundingClientRect&&b.getBoundingClientRect();if(!r||!r.width)return;
+ var w=Math.max(r.width,230);st.setProperty('left',Math.max(4,r.right-w)+'px','important');st.setProperty('top',Math.max(0,r.top-2)+'px','important');
+ st.setProperty('width',w+'px','important');st.setProperty('height',(r.height+4)+'px','important');st.setProperty('transform','none','important');}
 function shortPad(id){id=String(id||'controller');var m=id.replace(/\(.*$/,'').replace(/\b(Vendor|Product):?\s*[0-9a-f]+/ig,'').replace(/[0-9a-f]{4}-[0-9a-f]{4}-?/ig,'').replace(/\s+/g,' ').trim();
  if(!m||/^(xinput|standard gamepad|unknown gamepad)$/i.test(m)){m=(/\(([^)]*)\)/.exec(id)||[])[1];m=(m||'').replace(/\b(Vendor|Product):?\s*[0-9a-f]+/ig,'').replace(/standard gamepad/ig,'').trim()||'gamepad';}
  return m.slice(0,28);}
@@ -9230,7 +9308,7 @@ function topAdd(n,sc,d,f){var e={n:n,s:sc|0,d:d,f:f|0},t=cfg.top||[];
  var i=topRank(sc);lastTopE=e;if(i<0)return -1;t.splice(i,0,e);cfg.top=t.slice(0,10);cfg.ini=n;save();topList();return i;}
 var ABC='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 var ARROW_UP='<svg class="dd-arw" viewBox="0 0 10 6" aria-hidden="true"><path d="M4 0h2v1h1v1h1v1h1v1h1v2H0V4h1V3h1V2h1V1h1z"/></svg>',ARROW_DN=ARROW_UP.replace('<svg ','<svg style="transform:scaleY(-1)" ');
-function entryOpen(card,sc,d,f){var box=card.querySelector('[data-entry]');if(!box)return;
+function entryOpen(card,sc,d,f,folded){var box=card.querySelector('[data-entry]');if(!box)return;
  var rank=topRank(sc);box.textContent='';box.hidden=rank<0;entry=null;if(rank<0)return;
  entry={box:box,sc:sc,d:d,f:f,ini:(cfg.ini||'AAA').split(''),cur:0,done:false,letters:[],slots:[]};
  var hd=document.createElement('p');hd.className='dd-newtop';hd.textContent='New top defuser: #'+(rank+1);box.appendChild(hd);
@@ -9244,7 +9322,11 @@ function entryOpen(card,sc,d,f){var box=card.querySelector('[data-entry]');if(!b
   sl.appendChild(up);sl.appendChild(lt);sl.appendChild(dn);row.appendChild(sl);entry.letters.push(lt);entry.slots.push(sl);})(i);
  var sv=document.createElement('button');sv.type='button';sv.className='dd-btn dd-primary';sv.textContent='Save initials';entry.save=sv;
  sv.addEventListener('click',function(e){if(performance.now()-screenAt<450&&e.detail===0)return;ui();entrySave();});box.appendChild(sv);
- entryShow();}
+ entryShow();
+ // Version 27.6: on the sales card the letters are folded away behind one button (leaving still saves the default initials)
+ if(folded){entry.folded=true;var kids=[].slice.call(box.children||[]);kids.forEach(function(k){k.hidden=true;});
+  var fb=document.createElement('button');fb.type='button';fb.className='dd-btn dd-small dd-foldbtn';fb.textContent='Top defuser #'+(rank+1)+': add initials';
+  fb.addEventListener('click',function(){if(!entry)return;ui();entry.folded=false;kids.forEach(function(k){k.hidden=false;});fb.hidden=true;if(entry.save){entry.save.focus({preventScroll:true});if(entry.save.scrollIntoView)entry.save.scrollIntoView({block:'center'});}});box.appendChild(fb);entry.fold=fb;}}
 function entryShow(){if(!entry)return;for(var i=0;i<3;i++){entry.letters[i].textContent=entry.ini[i];entry.slots[i].classList.toggle('dd-cur',i===entry.cur&&!entry.done);}}
 function entryTurn(i,k){var c=ABC.indexOf(entry.ini[i]);entry.ini[i]=ABC[((c<0?0:c)+k+26)%26];entryShow();}
 function entrySave(){if(!entry||entry.done)return -1;entry.done=true;var n=entry.ini.join(''),r=topAdd(n,entry.sc,entry.d,entry.f);
@@ -9254,7 +9336,7 @@ function entrySave(){if(!entry||entry.done)return -1;entry.done=true;var n=entry
 function entryKey(e){
  if(e.target&&e.target.tagName==='INPUT')return; // the demo's email box: letters are for the box
  if(!started&&screen==='title'&&att.phase!=='title'){if(e.key==='Tab')return;attBack();if(e.code==='Enter'||e.code==='Space'||e.code==='NumpadEnter')e.preventDefault();return;}
- if(!entry||entry.done||(screen!=='over'&&screen!=='won'&&screen!=='gate')||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(!entry||entry.done||entry.folded||(screen!=='over'&&screen!=='won'&&screen!=='gate')||e.ctrlKey||e.metaKey||e.altKey)return;
  var m=/^Key([A-Z])$/.exec(e.code||'');
  if(m){e.preventDefault();entry.ini[entry.cur]=m[1];entry.cur=Math.min(2,entry.cur+1);entryShow();return;}
  if(e.code==='Backspace'){e.preventDefault();entry.cur=Math.max(0,entry.cur-1);entryShow();return;}
@@ -9304,8 +9386,8 @@ var optWasPaused=false;
 function openOptions(){setText('dd-padstate',padText());initAudio();ui();optWasPaused=!started||paused;if(started&&!paused)setPaused(true);optionsOpen=true;}
 function closeOptions(){optionsOpen=false;aplay({type:'uiBack'});if(started&&!optWasPaused&&paused)setPaused(false);optWasPaused=true;ui();}
 function lvLabel(s){var i=s.levelIndex,n=s.levelCount||0;
- if(!started&&att.cur&&att.demo&&s===att.demo.state)return'Demo: level '+(att.cur.level+1)+'/'+(DD.levels?DD.levels.length:12);
- if(kind==='story'&&n&&i<n)return'Level '+(i+1)+'/'+n;
+ if(!started&&att.cur&&att.demo&&s===att.demo.state)return'Demo: floor '+(att.cur.level+1)+'/'+(DD.levels?DD.levels.length:12);
+ if(kind==='story'&&n&&i<n)return'Floor '+(i+1)+'/'+n;
  if(kind==='story')return'Overtime '+(i-n+1);
  if(kind==='claude'&&i===0)return'Claude floor';
  if(kind==='daily')return'Daily floor '+(ST?ST.dayLabel():'');
@@ -9332,7 +9414,7 @@ function showScreen(n){
  canvas.setAttribute('aria-label',n==='title'?'Dan\'s Depot: the game playing itself behind the menu':'Game');
  if(primary)$(primary).focus({preventScroll:true});else if(ae&&ae!==document.body&&ov.contains(ae))ae.blur();
  var s=game&&game.state;
- if(n==='intro'&&s){setText('dd-i-n',lvLabel(s));setText('dd-i-name',s.level.name);setText('dd-i-quip',s.level.quip||'');}
+ if(n==='intro'&&s){setText('dd-i-n',lvLabel(s));setText('dd-i-name',s.level.name);setText('dd-i-quip',s.level.quip||'');lessonCard(s);}
  if(n==='clear'&&s){var cb=clearBonus||s.bonus;setText('dd-c-score',fmt(s.score));
   // count the bonus up from 0 (straight to the number when motion is reduced)
   cardTw={id:'dd-c-bonus',to:Math.round(cb||0),t0:screenAt+450,dur:reduced?0:900};setText('dd-c-bonus',reduced?fmt(cb):'0');
@@ -9349,7 +9431,7 @@ function showScreen(n){
   if(s)setText(n==='over'?'dd-o-reach':'dd-w-reach',reachLine(s,n));
   if(s&&!noTable())hiSet(runDiff,s.score);save();
   entry=null;var card=ov.querySelector('.dd-screen[data-s="'+n+'"]');ov.querySelectorAll('[data-entry]').forEach(function(b){b.hidden=true;b.textContent='';});
-  if(s&&!noTable()&&card)entryOpen(card,s.score,runDiff,s.levelIndex+1);
+  if(s&&!noTable()&&card)entryOpen(card,s.score,runDiff,s.levelIndex+1,n==='over'&&window.innerHeight<700);
   // Version 27 (QA): a key that skipped the celebration is still down here; focusing Save now would let its release
   // save the initials unasked, so the focus waits until the key is up
   if(entry&&entry.save){var ef=entry,fs=function(){if(entry===ef&&!ef.done&&ef.save)ef.save.focus({preventScroll:true});};if(n==='won'&&Date.now()-celebSkipAt<700)setTimeout(fs,700);else fs();}
@@ -9386,7 +9468,7 @@ function winContinue(){if(!game||game.state.mode!=='won')return;
 var PIP_BOMB='<svg viewBox="0 0 14 14"><circle cx="6" cy="8" r="4.6" fill="#16130F"/><path d="M8.6 4.4l2-2" stroke="#16130F" stroke-width="1.6"/></svg>',
  PIP_BOOM='<svg viewBox="0 0 14 14"><polygon points="7,0.5 8.6,4.6 13,3.4 10,7 13,10.6 8.6,9.4 7,13.5 5.4,9.4 1,10.6 4,7 1,3.4 5.4,4.6" fill="#FFE07A" stroke="#16130F" stroke-width="1"/></svg>',cardTw=null;
 function reachLine(s,n){var nm=s.level&&s.level.name||'';
- if(n==='won')return'All '+(kind==='story'&&s.levelCount?s.levelCount+' levels':(s.levelIndex+1)+' floors')+' cleared';
+ if(n==='won')return'All '+(kind==='story'&&s.levelCount?s.levelCount+' floors':(s.levelIndex+1)+' floors')+' cleared';
  return'Made it to '+lvLabel(s).replace(/\/\d+$/,'')+(nm?': '+nm:'');}
 // Version 23 (gameplay): stars per story level and difficulty, kept on this device under their own key.
 // Each star is earned on its own (a clean run one time, under par another time both count): stored as a bitmask
@@ -9447,7 +9529,7 @@ function padTick(now){var I=DD.Input;if(!I)return;
  var info=padInfo(),m=padMsg(info),ok=m.c==='ok';
  var hd=$('dd-padhud');if(hd&&hd.hidden===ok)hd.hidden=!ok;
  if(screen==='title'){var pl=$('dd-padline');setText('dd-padline',m.t);pl.classList.toggle('dd-padok',ok);pl.classList.toggle('dd-padbad',m.c==='bad');}
- if(optionsOpen){setText('dd-padstate',padText());setText('dd-padtest',padTestText(info));}}
+ if(optionsOpen){setText('dd-padstate',padText());var ptt=padTestText(info);setText('dd-padtest',ptt);$('dd-padtestrow').hidden=ptt==='-';}}
 // Fuse hiss mix. Every burning fuse hisses at its own loudness; one that is off screen (scrolling floors) is quieter
 // the farther it is from the visible edge, with no hard cut, and leans left or right toward its side. The mix is the
 // loudest single fuse, so a crowd of far fuses never stacks into noise. On a one-screen floor this is the plain
@@ -9581,6 +9663,41 @@ function frame(ts){
  }
 }
 
+// ---- Version 27.6: one-time depot notices (M4). Each is shown once per device, on the intro card of the first floor it
+// matters on, and the clock waits for a tap. Story lessons about the controls come first; then whatever is on the floor.
+var LESSON_MAX=3,lessonCache=null;
+function touchUI(){var d=typeof document!=='undefined'&&document.documentElement;return !!(d&&d.classList&&d.classList.contains('dd-has-touch'));}
+var LESSONS={
+ goal:function(){return'Goal: defuse every bomb. Ladders take Fizz up and down.';},
+ jump:function(){return touchUI()?'JUMP hops. Short drops are fine. Long falls are not.':'Space (or A) hops. Short drops are fine. Long falls are not.';},
+ duck:function(){return'Down on its own drops Fizz flat. Swinging things pass over. Rolling things do not.';},
+ fuses:function(){return'Loose fuses crawl the girders. Fizz should jump them.';},
+ forklift:function(){return'The forklift has right of way. Jump it.';},
+ sacks:function(){return'Powder sacks creak before they drop. Listen to the sack.';},
+ hook:function(){return'Crane hooks swing at chest height. Time it, or hit the deck.';},
+ vent:function(){return'Powder vents hiss, then blow. Cross while they are quiet.';},
+ inspector:function(){return'The inspector walks Fizz\u2019s exact route behind. Do not stop.';},
+ snips:function(){return'Snips pause every fuse for 6 seconds.';},
+ blanket:function(){return'A blast blanket smothers the next bomb that goes off.';},
+ cash:function(){return'Petty cash is worth points, if Fizz takes the detour.';}};
+function lessonTopics(s,L){var t=[],i;
+ if(kind==='story'&&s.levelIndex===0)t.push('goal','jump');
+ if(kind==='story'&&s.levelIndex===5)t.push('duck');
+ var D=DD.DIFF[s.difficulty]||DD.DIFF.tech;
+ (L&&L.hazards||[]).forEach(function(h){if(!(h.min>D.tier))t.push(h.type);});
+ (L&&L.triggers||[]).forEach(function(tr){(tr.actions||[]).forEach(function(a){if(a.op==='spawn'&&a.hazard)t.push(a.hazard.type);});});
+ (L&&L.items||[]).forEach(function(it){t.push(it.type);});
+ return t.filter(function(k,i){return LESSONS[k]&&t.indexOf(k)===i;});}
+// the lines for this floor start; marks them seen. Kept per floor start, so pausing on the card does not lose them.
+function lessonsFor(s){var key=serial+':'+s.levelIndex;if(lessonCache&&lessonCache.key===key)return lessonCache.lines;
+ var L=game.lv||s.level,lines=[];
+ if(!(window.DD_NOGATE===true))lessonTopics(s,L).forEach(function(k){var id=k==='inspector'?'dd.seen.inspector':'dd.seen.'+k;
+  if(lines.length>=LESSON_MAX||lsGet(id))return;lsSet(id,'1');lines.push(LESSONS[k]());});
+ lessonCache={key:key,lines:lines};return lines;}
+function lessonCard(s){var ul=$('dd-i-learn');if(!ul)return;ul.textContent='';var lines=started?lessonsFor(s):[];
+ lines.forEach(function(x){var li=document.createElement('li');li.textContent=x;ul.appendChild(li);});
+ // a new notice stops the clock until the player taps
+ if(lines.length&&s.mode==='intro')game.introHold=true;}
 // ---- Freemium (Version 23): gating hooks, the free-shift gate / get-the-app card and the unlock screen.
 // What is free lives in DD.Store (one object). The gate only ever fires between floors, when a run would go on to a
 // locked floor (after the level-clear card), never during a floor; testing level-select runs are never gated.
@@ -9601,7 +9718,7 @@ function gatePrimary(){if(!ST)return'dd-g-back';var own=ST.owned(),app=ST.isApp(
 function priceTxt(){return PUR?PUR.priceText():(ST&&ST.price)||'$4.99';}
 function perks(ul,list){ul.textContent='';list.forEach(function(h){var li=document.createElement('li');li.innerHTML=h;ul.appendChild(li);});}
 function fullPerks(){var n=DD.levels?DD.levels.length:13;
- return['All <b>'+n+'</b> story levels','Endless <b>Overtime</b> floors','<b>Veteran</b> and <b>Dan&rsquo;s Special</b>'].concat(starPerk());}
+ return['All <b>'+n+'</b> story floors','Endless <b>Overtime</b> floors','<b>Veteran</b> and <b>Dan&rsquo;s Special</b>'].concat(starPerk());}
 // D's stars: what's left to earn (three a level, per difficulty)
 function starPerk(){if(!DD.Stars||!DD.Stars.total)return[];var n=DD.levels?DD.levels.length:0,fr=ST?Math.min(ST.app.story,n):0,have=0;try{have=DD.Stars.total(cfg.diff)|0;}catch(e){}
  return['<b>'+(3*(n-fr))+'</b> more stars on floors '+(fr+1)+' to '+n+(have>0?' (Fizz has <b>'+have+'</b> in all)':'')];}
@@ -9643,7 +9760,7 @@ function gateFill(){if(!ST)return;var own=ST.owned(),app=ST.isApp(),why=gate?gat
   setText('dd-g-score',fmt(s.score));setText('dd-g-hi','Hi '+fmt(hiGet(runDiff)));
   var card=ov.querySelector('.dd-screen[data-s="gate"]');entry=null;ov.querySelectorAll('[data-entry]').forEach(function(b){b.hidden=true;b.textContent='';});
   // a run that already saved initials here and then went on is not asked twice for the same score
-  if(card&&!(gateEntry&&gateEntry.serial===serial&&gateEntry.e&&gateEntry.e.s===s.score))entryOpen(card,s.score,runDiff,s.levelIndex+1);
+  if(card&&!(gateEntry&&gateEntry.serial===serial&&gateEntry.e&&gateEntry.e.s===s.score))entryOpen(card,s.score,runDiff,s.levelIndex+1,true);
   $('dd-g-best').hidden=!best||!!entry;}
  else{entry=null;var eb=ov.querySelector('.dd-screen[data-s="gate"] [data-entry]');if(eb){eb.hidden=true;eb.textContent='';}}
  perks($('dd-g-perks'),own?[]:(app||dk)?fullPerks():appPerks());
@@ -9654,7 +9771,7 @@ function gateFill(){if(!ST)return;var own=ST.owned(),app=ST.isApp(),why=gate?gat
  $('dd-g-news').hidden=!demoEnd||!!ST.appStoreURL;$('dd-g-share').hidden=!demoEnd;
  setText('dd-g-back',demoEnd?'Back to title':s?'Title':'Not now');
  busyShow();PRIMARY.gate=gatePrimary();
- if(entry&&entry.save)entry.save.focus({preventScroll:true});}
+ }
 // ---- Web promo card (Dec 10): "More in the depot". Web build only (never the iOS or desktop app, never an owner, never a
 // preview or testing run). It sits between a cleared floor and the next FREE floor, so when the gate shows instead (the next
 // floor is locked) the gate is the pitch and this card is skipped. One tap or key gets past it (Continue is focused, Esc works too);
@@ -9750,7 +9867,7 @@ function onStore(e){
 function storeInit(){if(!ST)return;ST.on(onStore);applyStore();if(PUR)PUR.ready();}
 
 function devCount(){var n=DD.levels&&DD.levels.length||1;return hasGen()?n+DEV_OVERTIME:n;}
-function devLabel(i){var L=DD.levels||[],n=L.length;return i<n?'Level '+(i+1)+'/'+n+': '+(L[i]&&L[i].name||'')+' '+starText(cfg.diff,i):'Overtime '+(i-n+1)+' (random)';}
+function devLabel(i){var L=DD.levels||[],n=L.length;return i<n?'Floor '+(i+1)+'/'+n+': '+(L[i]&&L[i].name||'')+' '+starText(cfg.diff,i):'Overtime '+(i-n+1)+' (random)';}
 function devShow(){setText('dd-devlv',devLabel(devIdx));}
 function devInit(){var row=$('dd-devrow');if(!DEV_LEVEL_SELECT||!row){if(row)row.remove();return;}
  row.hidden=false;devShow();
@@ -9772,7 +9889,7 @@ function levelsFill(){var grid=$('dd-lvgrid');if(!grid)return;var L=DD.levels||[
  grid.innerHTML='';
  for(i=0;i<n;i++)if(lvOpen(i)&&!starsGet(cfg.diff,i)){next=i;break;}
  for(i=0;i<n;i++){var ok=lvOpen(i),m=starsGet(cfg.diff,i),nm=L[i]&&L[i].name||('Floor '+(i+1));if(!ok)locked++;
-  grid.appendChild(lvCard('dd-lv-'+i,String(i),i===next?'dd-lvnext':'',(i<9?'0':'')+(i+1),nm,m,'Level '+(i+1)+', '+nm+', '+(ok?starCount(m)+' of 3 stars':'in the full depot'),!ok));}
+  grid.appendChild(lvCard('dd-lv-'+i,String(i),i===next?'dd-lvnext':'',(i<9?'0':'')+(i+1),nm,m,'Floor '+(i+1)+', '+nm+', '+(ok?starCount(m)+' of 3 stars':'in the full depot'),!ok));}
  if(hasGen()){var oko=!ST||ST.overtimeOK(0);if(!oko)locked++;
   grid.appendChild(lvCard('dd-lv-ot','ot','dd-lvot','OT','Overtime floors',null,oko?'Overtime, random floors':'Overtime, random floors, in the full depot',!oko));}
  PRIMARY.levels=next>=0?'dd-lv-'+next:'dd-lvclose';
